@@ -694,18 +694,28 @@ line-height: 1.7;
 .chapter-nav {
 position: fixed;
 z-index: 100;
-left: 1rem;
-top: 50%;
-width: 13rem;
-max-height: 70vh;
-overflow: auto;
-transform: translateY(-50%);
-padding: 0.75rem;
+right: 1rem;
+top: 5.5rem;
+left: auto;
+
+width: 6.5rem;
+max-height: 45vh;
+
+overflow-y: auto;
+overflow-x: hidden;
+
+padding: 0.45rem;
 border: 1px solid #e0dbd4;
+border-radius: 4px;
+
 background: rgb(255 255 255 / 96%);
-box-shadow: 0 6px 22px rgb(0 0 0 / 8%);
+box-shadow: 0 4px 12px rgb(0 0 0 / 8%);
+
 font-family: var(--sans);
+font-size: 0.8rem;
+
 backdrop-filter: blur(10px);
+transform: none;
 }
 
 .chapter-nav[hidden] {
@@ -714,21 +724,22 @@ display: none !important;
 
 .chapter-nav strong {
 display: block;
-margin: 0 0 0.5rem;
-padding: 0 0.4rem;
+margin: 0 0 0.35rem;
+padding: 0;
 color: #8e2227;
-font-size: 0.62rem;
-letter-spacing: 0.13em;
+font-size: 0.52rem;
+letter-spacing: 0.08em;
 text-transform: uppercase;
+line-height: 1.2;
 }
 
 .chapter-nav a {
 display: block;
-padding: 0.45rem 0.4rem;
+padding: 0.22rem 0.3rem;
 color: #555;
 text-decoration: none;
-font-size: 0.76rem;
-line-height: 1.35;
+font-size: 0.62rem;
+line-height: 1.25;
 border-left: 2px solid transparent;
 }
 
@@ -970,14 +981,14 @@ transform: translateY(0);
 
 @media (min-width: 100rem) {
 .chapter-nav {
-left: max(1rem, calc((100vw - var(--page-width)) / 2 - 14rem));
+right: max(1rem, calc((100vw - var(--page-width)) / 2));
 }
 }
 
 @media (max-width: 70rem) {
 .chapter-nav {
-left: 0.5rem;
-width: 10.5rem;
+right: 0.5rem;
+width: 6rem;
 }
 }
 
