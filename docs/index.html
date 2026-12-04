@@ -12,8 +12,8 @@
 --paper: #fff;
 --muted: #65635f;
 --accent: #9c2f2a;
---serif: Georgia, "Times New Roman", serif;
---sans: Arial, Helvetica, sans-serif;
+--serif: "Merriweather", Georgia, serif;
+--sans: "Inter", "Helvetica Neue", Arial, sans-serif;
 --page-width: 76rem;
 --reading-progress: 0%;
 --sticky-offset: 3.4rem;
@@ -31,7 +31,7 @@ scroll-padding-top: var(--sticky-offset);
 body {
 margin: 0;
 color: var(--ink);
-background: var(--paper);
+background: #0f0f0f;
 font-family: var(--sans);
 }
 
@@ -55,7 +55,7 @@ background: #d9d4ce;
 display: block;
 width: var(--reading-progress);
 height: 100%;
-background: #2644d9;
+background: #cf2027;
 transition: width 0.1s linear;
 }
 
@@ -745,8 +745,8 @@ border-left: 2px solid transparent;
 
 .chapter-nav a:hover,
 .chapter-nav a.is-current {
-border-left-color: #2644d9;
-color: #2644d9;
+border-left-color: #cf2027;
+color: #cf2027;
 }
 
 .glossary-term {
@@ -848,14 +848,14 @@ top: 0;
 bottom: 0;
 left: var(--reveal);
 width: 2px;
-background: #2644d9;
+background: #cf2027;
 pointer-events: none;
 }
 
 .partition-slider input[type="range"] {
 width: 100%;
 margin: 1rem 0 0;
-accent-color: #2644d9;
+accent-color: #cf2027;
 }
 
 .slider-help {
@@ -1094,7 +1094,7 @@ font-size: 0.7rem;
 }
 .chapter-nav a:hover,
 .chapter-nav a.is-current {
-border-color: #2644d9;
+border-color: #cf2027;
 background: #fff8f6;
 }
 .storymap-placeholder iframe {
@@ -1211,7 +1211,7 @@ color: #3c3935;
 
 /* Britain/Zionism red, white and blue accents (kept last so they win the cascade) */
 :root {
---britain-blue: #2644d9;
+--britain-blue: #cf2027;
 }
 
 .reading-progress span {
@@ -1286,7 +1286,20 @@ order: -1;
 margin: 0;
 }
 }
+
+/* custom edits */
+#story-1 .cover{padding-bottom:8rem;}
+.cover > div{position:relative;z-index:2;padding-bottom:3rem;}
+.scroll-cue{z-index:10;}
+#story-2 .story-body{display:block !important;color:#f0f0f0;background:#181818;}
+.pa-photo{float:right;max-width:420px;width:40%;margin:0 0 1.5rem 2rem;}
+.pa-photo img{width:100%;height:auto;}
+.pa-photo figcaption{color:#bdbdbd;}
+@media (max-width:48rem){.pa-photo{float:none;width:100%;max-width:none;margin:0 0 1rem;}}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
 </head>
 <body>
 <div class="reading-progress" aria-hidden="true"><span></span></div>
@@ -1923,11 +1936,6 @@ action against the Israeli war machine in Britain.
 <div class="story-body" id="story-2-start">
 <div class="pa-main-copy">
 <p>In autumn 2026, a 94-year-old human rights barrister was arrested for holding a sign. Margaret Owen was detained under the Terrorism Act because her placard expressed support for Palestine Action, a direct-action group the UK government banned in July 2025. She is one of thousands.</p>
-<p>Home Office figures show 3,867 terrorism-related arrests in Great Britain in the year to June 2026, up from 234 the year before. About nine in ten, roughly 3,630, were linked to Palestine Action. Most were for showing support rather than for any act of damage, and the average age of those arrested in connection with the group was 59, compared with 28 for other terrorism arrests.</p>
-<p>Ministers say the ban is a proportionate response to a group whose actions meet the legal definition of terrorism. Amnesty International UK and Liberty argue it is a disproportionate use of terrorism powers that threatens the rights to protest and free expression. The Supreme Court heard the case on 4 and 5 November 2026 and has not yet ruled.</p>
-<p>This piece sets out how Palestine Action began, what it did, how the government came to ban it, and what the arrest figures show. It draws on official data, court documents and the group's own statements, providing a unique and comprehensive account.</p>
-</div>
-<div class="pa-media">
 <figure class="pa-photo">
 <img
 src="margaretowen.png"
@@ -1937,13 +1945,12 @@ height="513"
 />
 <figcaption>Margaret Owen, 94, at her arrest.</figcaption>
 </figure>
-<aside class="pa-sidebar">
-<h2>About this story</h2>
-<p>
-A profile of the campaign group and its direct-action activity in
-Britain. Further reporting and sources can be added here.
-</p>
-</aside>
+
+<p>Home Office figures show 3,867 terrorism-related arrests in Great Britain in the year to June 2026, up from 234 the year before. About nine in ten, roughly 3,630, were linked to Palestine Action. Most were for showing support rather than for any act of damage, and the average age of those arrested in connection with the group was 59, compared with 28 for other terrorism arrests.</p>
+<p>Ministers say the ban is a proportionate response to a group whose actions meet the legal definition of terrorism. Amnesty International UK and Liberty argue it is a disproportionate use of terrorism powers that threatens the rights to protest and free expression. The Supreme Court heard the case on 4 and 5 November 2026 and has not yet ruled.</p>
+<p>This piece sets out how Palestine Action began, what it did, how the government came to ban it, and what the arrest figures show. It draws on official data, court documents and the group's own statements, providing a unique and comprehensive account.</p>
+</div>
+
 </div>
 </div>
 </article>
