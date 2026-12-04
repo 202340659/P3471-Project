@@ -1250,11 +1250,12 @@ color: var(--britain-blue);
 accent-color: var(--britain-blue);
 }
 
-/* Palestine Action page: one readable column on a dark ground.
-   Replaces the earlier "text beside Margaret Owen photo" block and the
-   !important overrides at the end of the <style> section. */
+/* Palestine Action page: wide, left-aligned column on a dark ground.
+   Replaces the previous "Palestine Action page: one readable column" block.
+   Change --pa-text-width to make the text and photos narrower or wider. */
 
 #story-2 {
+  --pa-text-width: 60rem;
   background: #1c1c1b;
   color: #f2f0ec;
 }
@@ -1273,12 +1274,14 @@ accent-color: var(--britain-blue);
   background-color: #1c1c1b;
 }
 
+/* The body now lines up with the left edge of the cover text */
 #story-2 .story-body {
   display: block;
   width: 100%;
   max-width: none;
   margin: 0;
-  padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.25rem, 5vw, 2rem)
+  padding: clamp(2.5rem, 6vw, 4.5rem)
+    max(1.25rem, calc((100vw - var(--page-width)) / 2))
     clamp(3rem, 8vw, 6rem);
   border-top: 0;
   background: #1c1c1b;
@@ -1290,16 +1293,18 @@ accent-color: var(--britain-blue);
 }
 
 #story-2 .pa-article {
-  max-width: 44rem;
-  margin: 0 auto;
+  max-width: none;
+  margin: 0;
 }
 
 #story-2 .pa-article p {
+  max-width: var(--pa-text-width);
   margin: 0 0 1.5rem;
   color: #f2f0ec;
 }
 
 #story-2 .pa-article h2 {
+  max-width: var(--pa-text-width);
   margin: 3.25rem 0 1.5rem;
   padding-top: 1.25rem;
   border-top: 3px solid #a9252b;
@@ -1313,6 +1318,7 @@ accent-color: var(--britain-blue);
 
 /* Photos with explainer and credit */
 #story-2 .pa-photo {
+  max-width: var(--pa-text-width);
   margin: 2.5rem 0;
 }
 
@@ -1323,7 +1329,8 @@ accent-color: var(--britain-blue);
   background: #2b2a28;
 }
 
-#story-2 .pa-photo figcaption {
+#story-2 .pa-photo figcaption,
+#story-2 .pa-timeline figcaption {
   margin-top: 0.75rem;
   padding-left: 0.9rem;
   border-left: 3px solid #a9252b;
@@ -1340,13 +1347,25 @@ accent-color: var(--britain-blue);
   font-size: 0.78rem;
 }
 
-@media (min-width: 62rem) {
-  /* Photos run slightly wider than the text on large screens */
-  #story-2 .pa-photo {
-    margin-inline: -3rem;
+/* Knight Lab timeline runs the full width of the page */
+#story-2 .pa-timeline {
+  width: 100%;
+  margin: 3rem 0;
+}
+
+#story-2 .pa-timeline iframe {
+  display: block;
+  width: 100%;
+  height: 650px;
+  border: 1px solid #3a3836;
+  background: #fff;
+}
+
+@media (max-width: 40rem) {
+  #story-2 .pa-timeline iframe {
+    height: 560px;
   }
 }
-</style>
 </head>
 <body>
 <div class="reading-progress" aria-hidden="true"><span></span></div>
@@ -2023,11 +2042,11 @@ Huda Ammori and Richard Barnard, who founded Palestine Action in 2020. Ammori ha
 <figure class="pa-photo">
 <img
 src="1stAction.png"
-alt="Palestine Action's first action, at the London offices of Elbit Systems, in July 2020."
+alt="A Palestine Action protest at Elbit's headquarters in London, May 2022."
 loading="lazy"
 />
 <figcaption>
-Palestine Action protest at Elbit HQ, London, May 2022. The group targeted the company because Elbit is an Israeli arms fanufacturer.
+Palestine Action protest at Elbit HQ, London, May 2022. The group targeted the company because Elbit is an Israeli arms manufacturer.
 <span class="pa-credit">Photo: CNN</span>
 </figcaption>
 </figure>
@@ -2037,6 +2056,35 @@ Palestine Action protest at Elbit HQ, London, May 2022. The group targeted the c
 <p>The group’s campaigns have unfolded amid escalating violence in the occupied territories. In the West Bank, almost 500 Palestinians were killed in both 2023 and 2024—the highest annual tolls since the UN began collecting data in 2005. The Gaza Ministry of Health reports more than 74,000 deaths since 7 October 2023. The UN Commission of Inquiry has reported that at least 21,500 children have been killed across the occupied territories. Israel disputes the Commission's conclusions. The war began with the Hamas-led attack on 7 October 2023, in which around 1,200 people were killed in Israel.</p>
 
 <p>Palestine Action was active well before 2023; the war did not create the group. But it brought the group a far wider audience. That war is the context for everything that follows.</p>
+
+<h2 id="pa-tactics-heading">Tactics: what direct action meant in practice</h2>
+
+<p>Palestine Action described its approach as direct action: small groups staging disruptive physical protests against specific companies. Tactics included spraying red paint on buildings and equipment, occupying rooftops, blockading entrances and damaging property. Its targets extended beyond arms manufacturers to firms in logistics, insurance and property that the group said supported the arms trade.</p>
+
+<p>The scale of activity was substantial. A High Court judgment in February 2026 recorded around 385 direct actions by the group since 2020, most targeting Elbit.</p>
+
+<p>Two incidents proved pivotal. In August 2024, activists broke into Elbit's site at Filton, near Bristol, causing damage reported at about £1 million. Prosecutions followed, with mixed outcomes: some defendants received prison sentences of several years, and the sentencing judge described the incident as a terrorist act.</p>
+
+<p>In June 2025, activists entered RAF Brize Norton in Oxfordshire and sprayed paint on two aircraft. The damage was reported at about £7 million. Declassified UK has noted, however, that the figure came from the aircraft's operator and is best treated as an estimate, not an established cost. The incident was widely regarded as the final trigger for the ban, and the government moved to proscribe the group within weeks.</p>
+
+<p>Supporters of Palestine Action describe its actions as civil disobedience targeting property, not people. The Home Office and Court of Appeal take a different view, citing the scale of the damage and cases involving violence. The legal framework is also central: the Terrorism Act 2000 includes serious property damage within its definition of terrorism when it is intended to influence the government in pursuit of a political cause. The debate, then, is largely about proportionality—not whether property damage occurred.</p>
+
+<figure class="pa-timeline">
+<iframe
+title="Interactive timeline: Palestine Action from launch to proscription"
+src="https://cdn.knightlab.com/libs/timeline3/latest/embed/index.html?source=v2%3A2PACX-1vTOkRmLb0dOVSuze-POZ9he6kA-ZBZLeYQx27blCgpWssGG742Ph8r--XdFYlrYYBI2JqQCZXrsH-2D&amp;font=Default&amp;lang=en&amp;initial_zoom=2&amp;width=100%25&amp;height=650"
+width="100%"
+height="650"
+loading="lazy"
+webkitallowfullscreen
+mozallowfullscreen
+allowfullscreen
+frameborder="0"
+></iframe>
+<figcaption>
+Timeline: Palestine Action from launch to proscription. Use the arrows or drag to move through the events; sources are linked inside each entry.
+</figcaption>
+</figure>
 </div>
 </div>
 </article>
