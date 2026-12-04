@@ -1287,10 +1287,13 @@ margin: 0;
 }
 }
 
-body:not(.story-1-active) .reading-progress{display:none!important;}
-body.story-1-active .reading-progress{display:block!important;}
-#story-2,#story-2 .story-body,#story-2 .pa-cover,main{background:#111!important;}
-#story-2 .story-body{max-width:none!important;width:100%!important;margin:0!important;padding-left:0!important;padding-right:0!important;}
+#story-2 .story-body{padding-left:3rem!important;padding-right:3rem!important;color:#fff!important;}
+#story-2 .story-body p,#story-2 .story-body h1,#story-2 .story-body h2,#story-2 .story-body h3,#story-2 .story-body figcaption{color:#fff!important;}
+.reading-progress{display:block!important;}
+body.story-1-active .reading-progress span{background:#2644d9!important;}
+body.story-2-active .reading-progress span{background:#a9252b!important;}
+.home-page .reading-progress{display:none!important;}
+@media(max-width:48rem){#story-2 .story-body{padding-left:1.5rem!important;padding-right:1.5rem!important;}}
 </style>
 </head>
 <body>
@@ -1910,6 +1913,10 @@ than politics. The question remains disputed.
 </article>
 
 <article id="story-2" aria-labelledby="story-2-title" hidden>
+<header class="pa-masthead">
+<span class="pa-brand">Pal*stine Act*on</span
+><span class="pa-edition">Campaigns &amp; investigations</span>
+</header>
 <section class="cover pa-cover">
 <div>
 <p class="pa-kicker">Campaign profile</p>
@@ -1936,15 +1943,9 @@ alt="Margaret Owen, wearing a keffiyeh, raises her fist beside police officers a
 width="770"
 height="513"
 />
-<figcaption>Margaret Owen, 94, at her arrest.</figcaption><div class="flourish-embed flourish-chart" data-src="visualisation/31152570"><script src="https://public.flourish.studio/resources/embed.js"></script><noscript><img src="https://public.flourish.studio/visualisation/31152570/thumbnail" width="100%" alt="chart visualization" /></noscript></div><div class="flourish-fallback" data-for="visualisation/31152570"><a href="https://public.flourish.studio/visualisation/31152570/visualisation.json?ref=embed-script">View chart data</a></div>
+<figcaption>Margaret Owen, 94, at her arrest.</figcaption>
 </figure>
-<aside class="pa-sidebar">
-<h2>About this story</h2>
-<p>
-A profile of the campaign group and its direct-action activity in
-Britain. Further reporting and sources can be added here.
-</p>
-</aside>
+
 </div>
 </div>
 </article>
@@ -2151,7 +2152,7 @@ if (url) frame.src = url;
 });
 }
 function showHome(updateHistory = false) {
-home.hidden = false; document.body.classList.remove("story-1-active","story-2-active");
+home.hidden = false;
 stories.forEach((story) => {
 story.hidden = true;
 });
@@ -2171,7 +2172,7 @@ if (index < 0 || index >= stories.length) {
 showHome(false);
 return;
 }
-home.hidden = true; document.body.classList.remove("story-1-active","story-2-active"); document.body.classList.add(index===0?"story-1-active":"story-2-active");
+home.hidden = true;
 stories.forEach((story, storyIndex) => {
 story.hidden = storyIndex !== index;
 });
@@ -2301,4 +2302,3 @@ else showStory(initialStory, { push: false, focus: false });
 </script>
 </body>
 </html>
-\
