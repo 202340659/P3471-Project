@@ -1287,13 +1287,21 @@ margin: 0;
 }
 }
 
-#story-2 .story-body{padding-left:3rem!important;padding-right:3rem!important;color:#fff!important;}
-#story-2 .story-body p,#story-2 .story-body h1,#story-2 .story-body h2,#story-2 .story-body h3,#story-2 .story-body figcaption{color:#fff!important;}
-.reading-progress{display:block!important;}
-body.story-1-active .reading-progress span{background:#2644d9!important;}
-body.story-2-active .reading-progress span{background:#a9252b!important;}
-.home-page .reading-progress{display:none!important;}
-@media(max-width:48rem){#story-2 .story-body{padding-left:1.5rem!important;padding-right:1.5rem!important;}}
+#story-2{background:#222222!important;color:#fff!important;}
+#story-2 .story-body{
+background:#222222!important;
+color:#fff!important;
+display:block!important;
+max-width:none!important;
+width:100%!important;
+margin:0!important;
+padding:3rem max(1.5rem, calc((100vw - 76rem)/2))!important;
+border-top:4px solid #a9252b!important;
+box-shadow:none!important;
+}
+#story-2 .pa-main-copy{max-width:900px;margin:0 auto;}
+#story-2 p,#story-2 h1,#story-2 h2,#story-2 h3,#story-2 figcaption{color:#f5f5f5!important;}
+#story-2 .pa-cover{background-color:#222222!important;}
 </style>
 </head>
 <body>
@@ -1945,7 +1953,13 @@ height="513"
 />
 <figcaption>Margaret Owen, 94, at her arrest.</figcaption>
 </figure>
-
+<aside class="pa-sidebar">
+<h2>About this story</h2>
+<p>
+A profile of the campaign group and its direct-action activity in
+Britain. Further reporting and sources can be added here.
+</p>
+</aside>
 </div>
 </div>
 </article>
