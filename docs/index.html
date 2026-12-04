@@ -1249,6 +1249,43 @@ color: var(--britain-blue);
 #story-1 .partition-slider input[type="range"] {
 accent-color: var(--britain-blue);
 }
+
+/* Palestine Action: text beside Margaret Owen photo */
+#story-2 .story-body {
+grid-template-columns: repeat(2, minmax(0, 1fr));
+align-items: start;
+}
+
+.pa-photo {
+margin: 0 0 2rem;
+}
+
+.pa-photo img {
+display: block;
+width: 100%;
+height: auto;
+}
+
+.pa-photo figcaption {
+margin-top: 0.5rem;
+color: #555;
+font-family: var(--sans);
+font-size: 0.8rem;
+line-height: 1.5;
+}
+
+@media (max-width: 48rem) {
+#story-2 .story-body {
+grid-template-columns: minmax(0, 1fr);
+}
+.pa-media {
+display: contents;
+}
+.pa-photo {
+order: -1;
+margin: 0;
+}
+}
 </style>
 </head>
 <body>
@@ -1885,8 +1922,21 @@ action against the Israeli war machine in Britain.
 </section>
 <div class="story-body" id="story-2-start">
 <div class="pa-main-copy">
-<p>Add the rest of your second story here.</p>
+<p>In autumn 2026, a 94-year-old human rights barrister was arrested for holding a sign. Margaret Owen was detained under the Terrorism Act because her placard expressed support for Palestine Action, a direct-action group the UK government banned in July 2025. She is one of thousands.</p>
+<p>Home Office figures show 3,867 terrorism-related arrests in Great Britain in the year to June 2026, up from 234 the year before. About nine in ten, roughly 3,630, were linked to Palestine Action. Most were for showing support rather than for any act of damage, and the average age of those arrested in connection with the group was 59, compared with 28 for other terrorism arrests.</p>
+<p>Ministers say the ban is a proportionate response to a group whose actions meet the legal definition of terrorism. Amnesty International UK and Liberty argue it is a disproportionate use of terrorism powers that threatens the rights to protest and free expression. The Supreme Court heard the case on 4 and 5 November 2026 and has not yet ruled.</p>
+<p>This piece sets out how Palestine Action began, what it did, how the government came to ban it, and what the arrest figures show. It draws on official data, court documents and the group's own statements, providing a unique and comprehensive account.</p>
 </div>
+<div class="pa-media">
+<figure class="pa-photo">
+<img
+src="margaretowen.png"
+alt="Margaret Owen, wearing a keffiyeh, raises her fist beside police officers as a handwritten placard supporting Palestine Action is held up next to her."
+width="770"
+height="513"
+/>
+<figcaption>Margaret Owen, 94, at her arrest.</figcaption>
+</figure>
 <aside class="pa-sidebar">
 <h2>About this story</h2>
 <p>
@@ -1894,6 +1944,7 @@ A profile of the campaign group and its direct-action activity in
 Britain. Further reporting and sources can be added here.
 </p>
 </aside>
+</div>
 </div>
 </article>
 </main>
@@ -2190,15 +2241,6 @@ opened.focus();
 });
 document.addEventListener("click", (event) => {
 if (!event.target.closest(".glossary-term-wrap")) closeGlossary();
-});
-const slider = document.getElementById("comparison-range");
-const comparisonStage = document.getElementById("comparison-stage");
-slider.addEventListener("input", () => {
-comparisonStage.style.setProperty("--reveal", `${slider.value}%`);
-slider.setAttribute(
-"aria-valuetext",
-`${slider.value}% 1947 view, ${100 - slider.value}% 1949 view`,
-);
 });
 let lastScrollY = window.scrollY;
 let scrollTicking = false;
