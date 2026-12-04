@@ -1250,58 +1250,102 @@ color: var(--britain-blue);
 accent-color: var(--britain-blue);
 }
 
-/* Palestine Action: text beside Margaret Owen photo */
+/* Palestine Action page: one readable column on a dark ground.
+   Replaces the earlier "text beside Margaret Owen photo" block and the
+   !important overrides at the end of the <style> section. */
+
+#story-2 {
+  background: #1c1c1b;
+  color: #f2f0ec;
+}
+
+#story-2 .pa-masthead {
+  background: #1c1c1b;
+  color: #f2f0ec;
+  border-bottom: 1px solid #3a3836;
+}
+
+#story-2 .pa-edition {
+  color: #b9b5ae;
+}
+
+#story-2 .pa-cover {
+  background-color: #1c1c1b;
+}
+
 #story-2 .story-body {
-grid-template-columns: repeat(2, minmax(0, 1fr));
-align-items: start;
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.25rem, 5vw, 2rem)
+    clamp(3rem, 8vw, 6rem);
+  border-top: 0;
+  background: #1c1c1b;
+  box-shadow: none;
+  color: #f2f0ec;
+  font-family: var(--serif);
+  font-size: 1.12rem;
+  line-height: 1.8;
 }
 
-.pa-photo {
-margin: 0 0 2rem;
+#story-2 .pa-article {
+  max-width: 44rem;
+  margin: 0 auto;
 }
 
-.pa-photo img {
-display: block;
-width: 100%;
-height: auto;
+#story-2 .pa-article p {
+  margin: 0 0 1.5rem;
+  color: #f2f0ec;
 }
 
-.pa-photo figcaption {
-margin-top: 0.5rem;
-color: #555;
-font-family: var(--sans);
-font-size: 0.8rem;
-line-height: 1.5;
+#story-2 .pa-article h2 {
+  margin: 3.25rem 0 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 3px solid #a9252b;
+  color: #fff;
+  font-family: var(--serif);
+  font-size: clamp(1.7rem, 3.2vw, 2.3rem);
+  font-weight: 500;
+  line-height: 1.15;
+  scroll-margin-top: var(--sticky-offset);
 }
 
-@media (max-width: 48rem) {
-#story-2 .story-body {
-grid-template-columns: minmax(0, 1fr);
-}
-.pa-media {
-display: contents;
-}
-.pa-photo {
-order: -1;
-margin: 0;
-}
+/* Photos with explainer and credit */
+#story-2 .pa-photo {
+  margin: 2.5rem 0;
 }
 
-#story-2{background:#222222!important;color:#fff!important;}
-#story-2 .story-body{
-background:#222222!important;
-color:#fff!important;
-display:block!important;
-max-width:none!important;
-width:100%!important;
-margin:0!important;
-padding:3rem max(1.5rem, calc((100vw - 76rem)/2))!important;
-border-top:4px solid #a9252b!important;
-box-shadow:none!important;
+#story-2 .pa-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #2b2a28;
 }
-#story-2 .pa-main-copy{max-width:900px;margin:0 auto;}
-#story-2 p,#story-2 h1,#story-2 h2,#story-2 h3,#story-2 figcaption{color:#f5f5f5!important;}
-#story-2 .pa-cover{background-color:#222222!important;}
+
+#story-2 .pa-photo figcaption {
+  margin-top: 0.75rem;
+  padding-left: 0.9rem;
+  border-left: 3px solid #a9252b;
+  color: #d4d0c9;
+  font-family: var(--sans);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+#story-2 .pa-photo figcaption .pa-credit {
+  display: block;
+  margin-top: 0.3rem;
+  color: #a19d95;
+  font-size: 0.78rem;
+}
+
+@media (min-width: 62rem) {
+  /* Photos run slightly wider than the text on large screens */
+  #story-2 .pa-photo {
+    margin-inline: -3rem;
+  }
+}
 </style>
 </head>
 <body>
@@ -1937,29 +1981,62 @@ action against the Israeli war machine in Britain.
 <a class="scroll-cue" href="#story-2-start">Explore the story</a>
 </section>
 <div class="story-body" id="story-2-start">
-<div class="pa-main-copy">
+<div class="pa-article">
 <p>In autumn 2026, a 94-year-old human rights barrister was arrested for holding a sign. Margaret Owen was detained under the Terrorism Act because her placard expressed support for Palestine Action, a direct-action group the UK government banned in July 2025. She is one of thousands.</p>
-<p>Home Office figures show 3,867 terrorism-related arrests in Great Britain in the year to June 2026, up from 234 the year before. About nine in ten, roughly 3,630, were linked to Palestine Action. Most were for showing support rather than for any act of damage, and the average age of those arrested in connection with the group was 59, compared with 28 for other terrorism arrests.</p>
-<p>Ministers say the ban is a proportionate response to a group whose actions meet the legal definition of terrorism. Amnesty International UK and Liberty argue it is a disproportionate use of terrorism powers that threatens the rights to protest and free expression. The Supreme Court heard the case on 4 and 5 November 2026 and has not yet ruled.</p>
-<p>This piece sets out how Palestine Action began, what it did, how the government came to ban it, and what the arrest figures show. It draws on official data, court documents and the group's own statements, providing a unique and comprehensive account.</p>
-</div>
-<div class="pa-media">
+
 <figure class="pa-photo">
 <img
 src="margaretowen.png"
 alt="Margaret Owen, wearing a keffiyeh, raises her fist beside police officers as a handwritten placard supporting Palestine Action is held up next to her."
 width="770"
 height="513"
+loading="lazy"
 />
-<figcaption>Margaret Owen, 94, at her arrest.</figcaption>
+<figcaption>
+Margaret Owen, a 94-year-old human rights barrister, at the moment of her arrest. Police detained her under the Terrorism Act for holding a placard in support of Palestine Action.
+<span class="pa-credit">Photo: [add photographer / source]</span>
+</figcaption>
 </figure>
-<aside class="pa-sidebar">
-<h2>About this story</h2>
-<p>
-A profile of the campaign group and its direct-action activity in
-Britain. Further reporting and sources can be added here.
-</p>
-</aside>
+
+<p>Home Office figures show 3,867 terrorism-related arrests in Great Britain in the year to June 2026, up from 234 the year before. About nine in ten, roughly 3,630, were linked to Palestine Action. Most were for showing support rather than for any act of damage, and the average age of those arrested in connection with the group was 59, compared with 28 for other terrorism arrests.</p>
+<p>Ministers say the ban is a proportionate response to a group whose actions meet the legal definition of terrorism. Amnesty International UK and Liberty argue it is a disproportionate use of terrorism powers that threatens the rights to protest and free expression. The Supreme Court heard the case on 4 and 5 November 2026 and has not yet ruled.</p>
+<p>This piece sets out how Palestine Action began, what it did, how the government came to ban it, and what the arrest figures show. It draws on official data, court documents and the group's own statements, providing a unique and comprehensive account.</p>
+
+<h2 id="pa-origins-heading">Origins: from a London office to a national campaign</h2>
+
+<p>Founded in 2020 by Huda Ammori and Richard Barnard, Palestine Action first made headlines on 30 July that year with an action at the London offices of Elbit Systems, an Israeli arms company.</p>
+
+<figure class="pa-photo">
+<img
+src="rich%26huda.png"
+alt="Palestine Action co-founders Huda Ammori and Richard Barnard."
+loading="lazy"
+/>
+<figcaption>
+Huda Ammori and Richard Barnard, who founded Palestine Action in 2020. Ammori has been the group's public face in the courts, and the two have described its work as direct action against arms companies.
+<span class="pa-credit">Photo: The Observer</span>
+</figcaption>
+</figure>
+
+<p>The choice of target was deliberate. Elbit describes itself as a global defence technology company; campaigners call it Israel's largest private arms manufacturer. The company operates a network of subsidiaries and sites in the UK. Palestine Action argues that British soil is part of a supply chain that equips the Israeli military—and that the chain can be disrupted. The group says its aim is to make it “impossible for these companies to profit” from what it calls the oppression of Palestinians.</p>
+
+<figure class="pa-photo">
+<img
+src="1stAction.png"
+alt="Palestine Action's first action, at the London offices of Elbit Systems, in July 2020."
+loading="lazy"
+/>
+<figcaption>
+Palestine Action's first action, at the London offices of Elbit Systems on 30 July 2020. The group targeted the company because it describes Elbit as a supplier to the Israeli military.
+<span class="pa-credit">Photo: CNN</span>
+</figcaption>
+</figure>
+
+<p>The UK government takes a different view. It describes its export licensing regime as one of the strictest in the world. In September 2024, it suspended about 30 of roughly 350 licences for exports to Israel, while exempting components for the F-35 fighter programme. Campaigners say that exemption leaves a significant part of the trade untouched.</p>
+
+<p>The group’s campaigns have unfolded amid escalating violence in the occupied territories. In the West Bank, almost 500 Palestinians were killed in both 2023 and 2024—the highest annual tolls since the UN began collecting data in 2005. The Gaza Ministry of Health reports more than 74,000 deaths since 7 October 2023. The UN Commission of Inquiry has reported that at least 21,500 children have been killed across the occupied territories. Israel disputes the Commission's conclusions. The war began with the Hamas-led attack on 7 October 2023, in which around 1,200 people were killed in Israel.</p>
+
+<p>Palestine Action was active well before 2023; the war did not create the group. But it brought the group a far wider audience. That war is the context for everything that follows.</p>
 </div>
 </div>
 </article>
