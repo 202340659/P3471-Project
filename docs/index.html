@@ -12,8 +12,8 @@
 --paper: #fff;
 --muted: #65635f;
 --accent: #9c2f2a;
---serif: "Merriweather", Georgia, serif;
---sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+--serif: Georgia, "Times New Roman", serif;
+--sans: Arial, Helvetica, sans-serif;
 --page-width: 76rem;
 --reading-progress: 0%;
 --sticky-offset: 3.4rem;
@@ -31,7 +31,7 @@ scroll-padding-top: var(--sticky-offset);
 body {
 margin: 0;
 color: var(--ink);
-background: #0f0f0f;
+background: var(--paper);
 font-family: var(--sans);
 }
 
@@ -55,7 +55,7 @@ background: #d9d4ce;
 display: block;
 width: var(--reading-progress);
 height: 100%;
-background: #cf2027;
+background: #2644d9;
 transition: width 0.1s linear;
 }
 
@@ -745,8 +745,8 @@ border-left: 2px solid transparent;
 
 .chapter-nav a:hover,
 .chapter-nav a.is-current {
-border-left-color: #cf2027;
-color: #cf2027;
+border-left-color: #2644d9;
+color: #2644d9;
 }
 
 .glossary-term {
@@ -848,14 +848,14 @@ top: 0;
 bottom: 0;
 left: var(--reveal);
 width: 2px;
-background: #cf2027;
+background: #2644d9;
 pointer-events: none;
 }
 
 .partition-slider input[type="range"] {
 width: 100%;
 margin: 1rem 0 0;
-accent-color: #cf2027;
+accent-color: #2644d9;
 }
 
 .slider-help {
@@ -1094,7 +1094,7 @@ font-size: 0.7rem;
 }
 .chapter-nav a:hover,
 .chapter-nav a.is-current {
-border-color: #cf2027;
+border-color: #2644d9;
 background: #fff8f6;
 }
 .storymap-placeholder iframe {
@@ -1211,7 +1211,7 @@ color: #3c3935;
 
 /* Britain/Zionism red, white and blue accents (kept last so they win the cascade) */
 :root {
---britain-blue: #cf2027;
+--britain-blue: #2644d9;
 }
 
 .reading-progress span {
@@ -1287,19 +1287,11 @@ margin: 0;
 }
 }
 
-/* custom edits */
-#story-1 .cover{padding-bottom:8rem;}
-.cover > div{position:relative;z-index:2;padding-bottom:3rem;}
-.scroll-cue{z-index:10;}
-#story-2 .story-body{display:block !important;color:#f0f0f0;background:#181818;}
-.pa-photo{float:right;max-width:420px;width:40%;margin:0 0 1.5rem 2rem;}
-.pa-photo img{width:100%;height:auto;}
-.pa-photo figcaption{color:#bdbdbd;}
-@media (max-width:48rem){.pa-photo{float:none;width:100%;max-width:none;margin:0 0 1rem;}}
+body:not(.story-1-active) .reading-progress{display:none!important;}
+body.story-1-active .reading-progress{display:block!important;}
+#story-2,#story-2 .story-body,#story-2 .pa-cover,main{background:#111!important;}
+#story-2 .story-body{max-width:none!important;width:100%!important;margin:0!important;padding-left:0!important;padding-right:0!important;}
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
 </head>
 <body>
 <div class="reading-progress" aria-hidden="true"><span></span></div>
@@ -1918,10 +1910,6 @@ than politics. The question remains disputed.
 </article>
 
 <article id="story-2" aria-labelledby="story-2-title" hidden>
-<header class="pa-masthead">
-<span class="pa-brand">Pal*stine Act*on</span
-><span class="pa-edition">Campaigns &amp; investigations</span>
-</header>
 <section class="cover pa-cover">
 <div>
 <p class="pa-kicker">Campaign profile</p>
@@ -1936,6 +1924,11 @@ action against the Israeli war machine in Britain.
 <div class="story-body" id="story-2-start">
 <div class="pa-main-copy">
 <p>In autumn 2026, a 94-year-old human rights barrister was arrested for holding a sign. Margaret Owen was detained under the Terrorism Act because her placard expressed support for Palestine Action, a direct-action group the UK government banned in July 2025. She is one of thousands.</p>
+<p>Home Office figures show 3,867 terrorism-related arrests in Great Britain in the year to June 2026, up from 234 the year before. About nine in ten, roughly 3,630, were linked to Palestine Action. Most were for showing support rather than for any act of damage, and the average age of those arrested in connection with the group was 59, compared with 28 for other terrorism arrests.</p>
+<p>Ministers say the ban is a proportionate response to a group whose actions meet the legal definition of terrorism. Amnesty International UK and Liberty argue it is a disproportionate use of terrorism powers that threatens the rights to protest and free expression. The Supreme Court heard the case on 4 and 5 November 2026 and has not yet ruled.</p>
+<p>This piece sets out how Palestine Action began, what it did, how the government came to ban it, and what the arrest figures show. It draws on official data, court documents and the group's own statements, providing a unique and comprehensive account.</p>
+</div>
+<div class="pa-media">
 <figure class="pa-photo">
 <img
 src="margaretowen.png"
@@ -1943,14 +1936,15 @@ alt="Margaret Owen, wearing a keffiyeh, raises her fist beside police officers a
 width="770"
 height="513"
 />
-<figcaption>Margaret Owen, 94, at her arrest.</figcaption>
+<figcaption>Margaret Owen, 94, at her arrest.</figcaption><div class="flourish-embed flourish-chart" data-src="visualisation/31152570"><script src="https://public.flourish.studio/resources/embed.js"></script><noscript><img src="https://public.flourish.studio/visualisation/31152570/thumbnail" width="100%" alt="chart visualization" /></noscript></div><div class="flourish-fallback" data-for="visualisation/31152570"><a href="https://public.flourish.studio/visualisation/31152570/visualisation.json?ref=embed-script">View chart data</a></div>
 </figure>
-
-<p>Home Office figures show 3,867 terrorism-related arrests in Great Britain in the year to June 2026, up from 234 the year before. About nine in ten, roughly 3,630, were linked to Palestine Action. Most were for showing support rather than for any act of damage, and the average age of those arrested in connection with the group was 59, compared with 28 for other terrorism arrests.</p>
-<p>Ministers say the ban is a proportionate response to a group whose actions meet the legal definition of terrorism. Amnesty International UK and Liberty argue it is a disproportionate use of terrorism powers that threatens the rights to protest and free expression. The Supreme Court heard the case on 4 and 5 November 2026 and has not yet ruled.</p>
-<p>This piece sets out how Palestine Action began, what it did, how the government came to ban it, and what the arrest figures show. It draws on official data, court documents and the group's own statements, providing a unique and comprehensive account.</p>
-</div>
-
+<aside class="pa-sidebar">
+<h2>About this story</h2>
+<p>
+A profile of the campaign group and its direct-action activity in
+Britain. Further reporting and sources can be added here.
+</p>
+</aside>
 </div>
 </div>
 </article>
@@ -2157,7 +2151,7 @@ if (url) frame.src = url;
 });
 }
 function showHome(updateHistory = false) {
-home.hidden = false;
+home.hidden = false; document.body.classList.remove("story-1-active","story-2-active");
 stories.forEach((story) => {
 story.hidden = true;
 });
@@ -2177,7 +2171,7 @@ if (index < 0 || index >= stories.length) {
 showHome(false);
 return;
 }
-home.hidden = true;
+home.hidden = true; document.body.classList.remove("story-1-active","story-2-active"); document.body.classList.add(index===0?"story-1-active":"story-2-active");
 stories.forEach((story, storyIndex) => {
 story.hidden = storyIndex !== index;
 });
@@ -2307,3 +2301,4 @@ else showStory(initialStory, { push: false, focus: false });
 </script>
 </body>
 </html>
+\
