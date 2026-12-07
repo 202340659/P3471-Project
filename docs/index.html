@@ -14,6 +14,7 @@
 --accent: #9c2f2a;
 --serif: Georgia, "Times New Roman", serif;
 --sans: Arial, Helvetica, sans-serif;
+--mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, "Courier New", monospace;
 --page-width: 76rem;
 --reading-progress: 0%;
 --sticky-offset: 3.4rem;
@@ -447,8 +448,8 @@ min-width: 0;
 }
 
 .story-second {
-grid-column: 2;
-margin: 0 0 2.25rem;
+grid-column: 1 / -1;
+margin: 2rem 0 2.25rem;
 text-align: left;
 }
 
@@ -1255,7 +1256,9 @@ accent-color: var(--britain-blue);
    Change --pa-text-width to make the text and photos narrower or wider. */
 
 #story-2 {
-  --pa-text-width: 60rem;
+  --pa-text-width: 100%;
+  --sans: var(--mono);
+  --serif: var(--mono);
   background: #1c1c1b;
   color: #f2f0ec;
 }
@@ -1318,7 +1321,7 @@ accent-color: var(--britain-blue);
 
 /* Photos with explainer and credit */
 #story-2 .pa-photo {
-  max-width: var(--pa-text-width);
+  max-width: 60rem;
   margin: 2.5rem 0;
 }
 
@@ -1622,10 +1625,16 @@ accent-color: var(--britain-blue);
 }
    /* Britain/Zionism: photo slider at the start of the story */
 .story-photo-slider {
-  grid-column: 1 / -1;
-  width: 50%;
+  grid-column: 2;
+  align-self: start;
+  width: 100%;
   min-width: 0;
-  margin: 2.5rem 0 1rem;
+  margin: 0;
+}
+@media (max-width: 40rem) {
+  .story-photo-slider {
+    grid-column: 1;
+  }
 }
    /* Reading progress bar: red on the Palestine Action story, blue stays on Britain/Zionism */
 html[data-story="1"] .reading-progress span {
@@ -1638,6 +1647,28 @@ html[data-story="1"] .reading-progress span {
   text-indent: -2rem;
   margin: 0 0 0.75rem;
   overflow-wrap: anywhere;
+}
+
+/* ===== Palestine Action: monospace, justified text matching visualisation width ===== */
+.chapter-nav[data-story="1"] {
+  font-family: var(--mono);
+}
+#story-2 .story-body {
+  font-size: 1rem;
+  line-height: 1.75;
+}
+#story-2 .pa-article > p,
+#story-2 .pa-numbers > p {
+  max-width: none;
+  text-align: justify;
+  hyphens: auto;
+}
+#story-2 .pa-numbers {
+  --pa-text-width: 100%;
+  max-width: none;
+}
+#story-2 .pa-cover h1 {
+  letter-spacing: -0.04em;
 }
 </style>
 </head>
@@ -1749,6 +1780,9 @@ data-external="1"
 ></iframe>
 </div>
 </div>
+<figure class="story-photo-slider" aria-label="Photo slider">
+<div class="flourish-embed flourish-photo-slider" data-src="visualisation/30512020"><script src="https://public.flourish.studio/resources/embed.js"></script><noscript><img src="https://public.flourish.studio/visualisation/30512020/thumbnail" width="100%" alt="photo-slider visualization" /></noscript></div><div class="flourish-fallback" data-for="visualisation/30512020"><a href="https://public.flourish.studio/visualisation/30512020/visualisation.json?ref=embed-script">https://public.flourish.studio/visualisation/30512020/visualisation.json?ref=embed-script</a></div>
+</figure>
 <p class="story-second">
 On 16 September 2025, following the onslaught in Gaza, the UN's
 Independent International Commission of Inquiry declared that Israel
@@ -1763,9 +1797,6 @@ state of Israel, all of which led to the displacement of millions of
 Palestinians and, now, the “first live-streamed genocide in
 history.”
 </p>
-   <figure class="story-photo-slider" aria-label="Photo slider">
-<div class="flourish-embed flourish-photo-slider" data-src="visualisation/30512020"><script src="https://public.flourish.studio/resources/embed.js"></script><noscript><img src="https://public.flourish.studio/visualisation/30512020/thumbnail" width="100%" alt="photo-slider visualization" /></noscript></div><div class="flourish-fallback" data-for="visualisation/30512020"><a href="https://public.flourish.studio/visualisation/30512020/visualisation.json?ref=embed-script">https://public.flourish.studio/visualisation/30512020/visualisation.json?ref=embed-script</a></div>
-</figure>
 <div class="oxford-zionism-definition">
 <p class="definition-context">
 Before we dive into the history of Britain and the Zionist
@@ -2238,53 +2269,30 @@ It is clear Britain is complicit in a vast range of consequences which have deva
 <details class="sources-box">
 <summary>Sources</summary>
 <div class="sources-content">
-<p>Ali, A., Ahmad, W. and Ahmed, S. (2024) ‘Examining the framing of the Israel-Palestine conflict: a textual analysis of international media news coverage’.
-
-BBC Bitesize (no date) Was World War One a European war? Available at: https://www.bbc.co.uk/bitesize/articles/z47mh4j (Accessed: 28 November 2026).
-
-BBC News (2023) ‘Keir Starmer facing pressure over Gaza stance’, BBC News, 25 October. Available at: https://www.bbc.co.uk/news/uk-politics-67213191 (Accessed: 20 October 2026).
-
-Britannica (2026a) ‘Zionism’, Encyclopaedia Britannica. Available at: https://www.britannica.com/topic/Zionism (Accessed: 15 October 2026).
-
-Britannica (2026b) ‘1948 Arab-Israeli War’, Encyclopaedia Britannica. Available at: https://www.britannica.com/event/1948-Arab-Israeli-War (Accessed: 20 October 2026).
-
-Britannica (2026c) ‘Sykes-Picot Agreement’, Encyclopaedia Britannica. Available at: https://www.britannica.com/event/Sykes-Picot-Agreement (Accessed: 26 November 2026).
-
-Britannica (no date) ‘1948 Arab-Israeli War: images and videos’, Encyclopaedia Britannica. Available at: https://www.britannica.com/event/1948-Arab-Israeli-War/images-videos (Accessed: 28 November 2026).
-
-British Red Cross (2026) Israel and occupied Palestinian territory. Available at: https://www.redcross.org.uk/about-us/what-we-do/international/israel-and-occupied-palestinian-territory (Accessed: 18 October 2026).
-
-Brooke-Holland, L. (2026) UK arms exports to Israel. House of Commons Library Research Briefing CBP-9964. London: House of Commons Library. Available at: https://commonslibrary.parliament.uk/research-briefings/cbp-9964/ (Accessed: 20 October 2026).
-
-Bustos, A. (2025) ‘How Britain supported Zionism and prevented Palestinian freedom’, Declassified UK, 5 February. Available at: https://www.declassifieduk.org/how-britain-supported-zionism-and-prevented-palestinian-freedom/ (Accessed: 3 November 2026).
-
-Central Zionist Archives (no date) The capture of Jerusalem in 1917. Available at: http://www.zionistarchives.org.il/en/datelist/Pages/General-Allenby.aspx (Accessed: 26 November 2026).
-
-Gold, A.D. (2021) ‘Why is a meeting in San Remo 101 years ago so important?’, Jerusalem Center for Security and Foreign Affairs, 6 May. Available at: https://jcfa.org/why-a-meeting-in-san-remo-101-years-ago-is-so-important/ (Accessed: 26 November 2026).
-
-Health Cluster occupied Palestinian territory (2026) Gaza Strip casualties. World Health Organization occupied Palestinian territory. Available at: https://app.powerbi.com/view?r=eyJrIjoiODAxNTYzMDYtMjQ3YS00OTMzLTkxMWQtOTU1NWEwMzE5NTMwIiwidCI6ImY2MTBjMGI3LWJkMjQtNGIzOS04MTBiLTNkYzI4MGFmYjU5MCIsImMiOjh9 (Accessed: 20 November 2026).
-
-Library of Congress (no date) British War Cabinet [photograph]. Available at: https://www.loc.gov/resource/ggbain.24417/ (Accessed: 26 November 2026).
-
-Page, R. (2026) Balfour Declaration. House of Commons Library Research Briefing CBP-7766. London: House of Commons Library. Available at: https://commonslibrary.parliament.uk/research-briefings/cbp-7766/ (Accessed: 26 October 2026).
-
-Palquest (2026) Interactive encyclopedia of the Palestine question. Available at: https://www.palquest.org/ (Accessed: 19 October 2026).
-
-Samuel, H. (1915) The future of Palestine [memorandum to the Cabinet, January 1915]. The National Archives, CAB 37/123/43. Available at: https://commons.wikimedia.org/wiki/File:Future_of_Palestine_Herbert_Samuel_memorandum_1915_CAB_37_123_43.jpg (Accessed: 28 November 2026).
-
-Shlaim, A. (2005) ‘The Balfour Declaration and its consequences’, in Louis, W.R. (ed.) Yet more adventures with Britannia: personalities, politics and culture in Britain. London: I.B. Tauris, pp. 251–270. Available at: https://users.ox.ac.uk/~ssfc0005/The%20Balfour%20Declaration%20and%20its%20consequences.html (Accessed: 22 June 2016).
-
-United Nations (1945) ‘Chapter VII: action with respect to threats to the peace, breaches of the peace, and acts of aggression (Articles 39–51)’, Charter of the United Nations. Available at: https://www.un.org/en/about-us/un-charter/chapter-7 (Accessed: 11 November 2025).
-
-United Nations General Assembly (1947) Resolution 181 (II): Future government of Palestine, 29 November. Available at: https://www.securitycouncilreport.org/un-documents/document/a-res-181-ii.php (Accessed: 26 October 2026).
-
-United Nations Office for the Coordination of Humanitarian Affairs (2026a) Data on casualties. OCHA occupied Palestinian territory. Available at: https://www.ochaopt.org/data/casualties (Accessed: 20 November 2026).
-
-United Nations Office for the Coordination of Humanitarian Affairs (2026b) OCHA. Available at: https://www.unocha.org/ (Accessed: 26 October 2026).
-
-Uppsala Conflict Data Program (2026) UCDP – Uppsala Conflict Data Program. Available at: https://ucdp.uu.se/ (Accessed: 26 October 2026).
-
-World History Encyclopedia (2026) World History Encyclopedia. Available at: https://www.worldhistory.org/ (Accessed: 26 October 2026).</p>
+<p>Ali, A., Ahmad, W. and Ahmed, S. (2024) ‘Examining the framing of the Israel-Palestine conflict: a textual analysis of international media news coverage’.</p>
+<p>BBC Bitesize (no date) Was World War One a European war? Available at: https://www.bbc.co.uk/bitesize/articles/z47mh4j (Accessed: 28 November 2026).</p>
+<p>BBC News (2023) ‘Keir Starmer facing pressure over Gaza stance’, BBC News, 25 October. Available at: https://www.bbc.co.uk/news/uk-politics-67213191 (Accessed: 20 October 2026).</p>
+<p>Britannica (2026a) ‘Zionism’, Encyclopaedia Britannica. Available at: https://www.britannica.com/topic/Zionism (Accessed: 15 October 2026).</p>
+<p>Britannica (2026b) ‘1948 Arab-Israeli War’, Encyclopaedia Britannica. Available at: https://www.britannica.com/event/1948-Arab-Israeli-War (Accessed: 20 October 2026).</p>
+<p>Britannica (2026c) ‘Sykes-Picot Agreement’, Encyclopaedia Britannica. Available at: https://www.britannica.com/event/Sykes-Picot-Agreement (Accessed: 26 November 2026).</p>
+<p>Britannica (no date) ‘1948 Arab-Israeli War: images and videos’, Encyclopaedia Britannica. Available at: https://www.britannica.com/event/1948-Arab-Israeli-War/images-videos (Accessed: 28 November 2026).</p>
+<p>British Red Cross (2026) Israel and occupied Palestinian territory. Available at: https://www.redcross.org.uk/about-us/what-we-do/international/israel-and-occupied-palestinian-territory (Accessed: 18 October 2026).</p>
+<p>Brooke-Holland, L. (2026) UK arms exports to Israel. House of Commons Library Research Briefing CBP-9964. London: House of Commons Library. Available at: https://commonslibrary.parliament.uk/research-briefings/cbp-9964/ (Accessed: 20 October 2026).</p>
+<p>Bustos, A. (2025) ‘How Britain supported Zionism and prevented Palestinian freedom’, Declassified UK, 5 February. Available at: https://www.declassifieduk.org/how-britain-supported-zionism-and-prevented-palestinian-freedom/ (Accessed: 3 November 2026).</p>
+<p>Central Zionist Archives (no date) The capture of Jerusalem in 1917. Available at: http://www.zionistarchives.org.il/en/datelist/Pages/General-Allenby.aspx (Accessed: 26 November 2026).</p>
+<p>Gold, A.D. (2021) ‘Why is a meeting in San Remo 101 years ago so important?’, Jerusalem Center for Security and Foreign Affairs, 6 May. Available at: https://jcfa.org/why-a-meeting-in-san-remo-101-years-ago-is-so-important/ (Accessed: 26 November 2026).</p>
+<p>Health Cluster occupied Palestinian territory (2026) Gaza Strip casualties. World Health Organization occupied Palestinian territory. Available at: https://app.powerbi.com/view?r=eyJrIjoiODAxNTYzMDYtMjQ3YS00OTMzLTkxMWQtOTU1NWEwMzE5NTMwIiwidCI6ImY2MTBjMGI3LWJkMjQtNGIzOS04MTBiLTNkYzI4MGFmYjU5MCIsImMiOjh9 (Accessed: 20 November 2026).</p>
+<p>Library of Congress (no date) British War Cabinet [photograph]. Available at: https://www.loc.gov/resource/ggbain.24417/ (Accessed: 26 November 2026).</p>
+<p>Page, R. (2026) Balfour Declaration. House of Commons Library Research Briefing CBP-7766. London: House of Commons Library. Available at: https://commonslibrary.parliament.uk/research-briefings/cbp-7766/ (Accessed: 26 October 2026).</p>
+<p>Palquest (2026) Interactive encyclopedia of the Palestine question. Available at: https://www.palquest.org/ (Accessed: 19 October 2026).</p>
+<p>Samuel, H. (1915) The future of Palestine [memorandum to the Cabinet, January 1915]. The National Archives, CAB 37/123/43. Available at: https://commons.wikimedia.org/wiki/File:Future_of_Palestine_Herbert_Samuel_memorandum_1915_CAB_37_123_43.jpg (Accessed: 28 November 2026).</p>
+<p>Shlaim, A. (2005) ‘The Balfour Declaration and its consequences’, in Louis, W.R. (ed.) Yet more adventures with Britannia: personalities, politics and culture in Britain. London: I.B. Tauris, pp. 251–270. Available at: https://users.ox.ac.uk/~ssfc0005/The%20Balfour%20Declaration%20and%20its%20consequences.html (Accessed: 22 June 2016).</p>
+<p>United Nations (1945) ‘Chapter VII: action with respect to threats to the peace, breaches of the peace, and acts of aggression (Articles 39–51)’, Charter of the United Nations. Available at: https://www.un.org/en/about-us/un-charter/chapter-7 (Accessed: 11 November 2025).</p>
+<p>United Nations General Assembly (1947) Resolution 181 (II): Future government of Palestine, 29 November. Available at: https://www.securitycouncilreport.org/un-documents/document/a-res-181-ii.php (Accessed: 26 October 2026).</p>
+<p>United Nations Office for the Coordination of Humanitarian Affairs (2026a) Data on casualties. OCHA occupied Palestinian territory. Available at: https://www.ochaopt.org/data/casualties (Accessed: 20 November 2026).</p>
+<p>United Nations Office for the Coordination of Humanitarian Affairs (2026b) OCHA. Available at: https://www.unocha.org/ (Accessed: 26 October 2026).</p>
+<p>Uppsala Conflict Data Program (2026) UCDP – Uppsala Conflict Data Program. Available at: https://ucdp.uu.se/ (Accessed: 26 October 2026).</p>
+<p>World History Encyclopedia (2026) World History Encyclopedia. Available at: https://www.worldhistory.org/ (Accessed: 26 October 2026).</p>
 </div>
 </details>
 
@@ -2292,10 +2300,6 @@ World History Encyclopedia (2026) World History Encyclopedia. Available at: http
 </article>
 
 <article id="story-2" aria-labelledby="story-2-title" hidden>
-<header class="pa-masthead">
-<span class="pa-brand">Pal*stine Act*on</span
-><span class="pa-edition">Campaigns &amp; investigations</span>
-</header>
 <section class="cover pa-cover">
 <div>
 <p class="pa-kicker">Campaign profile</p>
@@ -2947,6 +2951,32 @@ const height = Number(event.data["datawrapper-height"].CQjnf);
 if (Number.isFinite(height) && height > 0)
 iframe.style.height = `${height}px`;
 });
+
+// Keep the two arrest-age pictograms the same height
+function matchPictogramHeights() {
+const frames = [...document.querySelectorAll(".pa-pictogram-pair iframe")];
+if (frames.length < 2) return;
+frames.forEach((f) => f.style.removeProperty("min-height"));
+const tallest = Math.max(...frames.map((f) => f.getBoundingClientRect().height));
+if (tallest < 50) return;
+frames.forEach((f) => f.style.setProperty("min-height", tallest + "px", "important"));
+}
+(function () {
+const pair = document.querySelector(".pa-pictogram-pair");
+if (!pair || !("IntersectionObserver" in window)) return;
+let timer;
+new IntersectionObserver(
+(entries) => {
+clearInterval(timer);
+if (entries.some((e) => e.isIntersecting)) {
+matchPictogramHeights();
+timer = setInterval(matchPictogramHeights, 500);
+}
+},
+{ rootMargin: "400px" },
+).observe(pair);
+window.addEventListener("resize", matchPictogramHeights);
+})();
 initGlossary();
 initChapterNav();
 onScroll();
