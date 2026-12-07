@@ -1627,6 +1627,10 @@ accent-color: var(--britain-blue);
   min-width: 0;
   margin: 2.5rem 0 1rem;
 }
+   /* Reading progress bar: red on the Palestine Action story, blue stays on Britain/Zionism */
+html[data-story="1"] .reading-progress span {
+  background: #a9252b;
+}
 </style>
 </head>
 <body>
@@ -2741,6 +2745,7 @@ story.hidden = true;
 });
 navigation.hidden = true;
 chapterNav.hidden = true;
+   delete document.documentElement.dataset.story;
 updateTitle(-1);
 window.scrollTo(0, 0);
 if (updateHistory && location.hash)
@@ -2762,6 +2767,7 @@ story.hidden = storyIndex !== index;
 navigation.hidden = false;
 chapterNav.hidden = false;
 chapterNav.dataset.story = String(index);
+   document.documentElement.dataset.story = String(index);
 otherStoryButton.dataset.storyIndex = String(1 - index);
 otherStoryButton.textContent = `Read ${index === 0 ? "Pal*stine Act*on" : "Britain and the Zionist Project"}`;
 updateTitle(index);
