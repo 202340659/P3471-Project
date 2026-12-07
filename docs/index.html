@@ -1505,6 +1505,112 @@ accent-color: var(--britain-blue);
   width: 100%;
   margin: 2.5rem 0 3rem;
 }
+
+/* ===== Palestine Action story: sans-serif throughout (Britain story untouched) ===== */
+#story-2,
+#story-2 .story-body,
+#story-2 .pa-article p,
+#story-2 .pa-article h2,
+#story-2 .pa-cover .standfirst {
+  font-family: var(--sans);
+}
+
+/* ===== Palestine Action story: sources box (dark version of the Britain one) ===== */
+#story-2 .sources-box {
+  max-width: var(--pa-text-width);
+  margin: 3rem 0 0;
+  border: 1px solid #3a3836;
+  border-left: 3px solid #a9252b;
+  background: #262524;
+}
+
+#story-2 .sources-box summary {
+  padding: 1rem 1.2rem;
+  color: #fff;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+#story-2 .pa-article .sources-content {
+  padding: 0 1.2rem 1rem;
+}
+
+#story-2 .pa-article .sources-content p {
+  max-width: none;
+  margin: 0.5rem 0;
+  color: #d4d0c9;
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+#story-2 .sources-content a {
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* ===== Court tracker: highlight the pending row (was missing from the file) ===== */
+#story-2 .pa-table--courts tbody tr.is-pending {
+  background: #2e1a19;
+}
+
+#story-2 .pa-table--courts tbody tr.is-pending th {
+  box-shadow: inset 4px 0 0 #a9252b;
+}
+
+#story-2 .pa-status {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  border: 1px solid #5a5753;
+  border-radius: 999px;
+  color: #d4d0c9;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+#story-2 .pa-status--pending {
+  border-color: #a9252b;
+  background: #a9252b;
+  color: #fff;
+}
+
+/* ===== "In this story" index: dark version used on the Palestine Action story ===== */
+.chapter-nav[data-story="1"] {
+  border-color: #3a3836;
+  background: rgb(28 28 27 / 96%);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 35%);
+}
+
+.chapter-nav[data-story="1"] strong {
+  color: #e0645c;
+}
+
+.chapter-nav[data-story="1"] a {
+  color: #b9b5ae;
+}
+
+.chapter-nav[data-story="1"] a:hover,
+.chapter-nav[data-story="1"] a.is-current {
+  border-left-color: #e0645c;
+  color: #fff;
+}
+
+@media (max-width: 40rem) {
+  .chapter-nav[data-story="1"] a {
+    border-color: #3a3836;
+  }
+  .chapter-nav[data-story="1"] a:hover,
+  .chapter-nav[data-story="1"] a.is-current {
+    border-color: #a9252b;
+    background: #2e1a19;
+  }
+}
 </style>
 </head>
 <body>
@@ -2344,8 +2450,7 @@ Status at 6 December 2026. Sources: judgments on judiciary.uk; Supreme Court cas
 </figcaption>
 </figure>
 
-</div>
-      <!-- ===== START: POST-PROSCRIPTION IN NUMBERS ===== -->
+<!-- ===== START: POST-PROSCRIPTION IN NUMBERS ===== -->
 <div class="pa-numbers">
 
 <h2 id="pa-numbers-heading">Post-proscription in numbers</h2>
@@ -2383,6 +2488,24 @@ Terrorism-related arrests per year, Great Britain. Source: Home Office.
 
 </div>
 <!-- ===== END: POST-PROSCRIPTION IN NUMBERS ===== -->
+
+<!-- ===== START: CONCLUSION ===== -->
+<h2 id="pa-conclusion-heading">Conclusion</h2>
+
+<p>[Conclusion text goes here.]</p>
+<!-- ===== END: CONCLUSION ===== -->
+
+<!-- ===== START: SOURCES ===== -->
+<details class="sources-box">
+<summary>Sources</summary>
+<div class="sources-content">
+<p>Home Office, <a href="https://www.gov.uk/government/statistics/operation-of-police-powers-under-tact-2000-to-june-2026/operation-of-police-powers-under-the-terrorism-act-2000-and-subsequent-legislation-arrests-outcomes-and-stop-and-search-great-britain-to-june-202">Operation of police powers under the Terrorism Act 2000 and subsequent legislation: Arrests, outcomes, and stop and search, Great Britain, to June 2026</a>.</p>
+<p>Sources and further reading will be added here.</p>
+</div>
+</details>
+<!-- ===== END: SOURCES ===== -->
+
+</div>
 </div>
 </article>
 </main>
@@ -2443,9 +2566,14 @@ wrap.appendChild(popover);
 });
 });
 }
-function initChapterNav() {
+function chapterHeadings(index) {
+return stories[index].querySelectorAll(
+index === 0 ? ".history-section h2" : ".pa-article h2",
+);
+}
+function initChapterNav(index = 0) {
 chapterNav.replaceChildren();
-const headings = stories[0].querySelectorAll(".history-section h2");
+const headings = chapterHeadings(index);
 if (!headings.length) {
 chapterNav.hidden = true;
 return;
@@ -2474,9 +2602,9 @@ history.replaceState(
 chapterNav.appendChild(link);
 });
 }
-function initScrollspy() {
+function initScrollspy(index = 0) {
 if (window.chapterObserver) window.chapterObserver.disconnect();
-const headings = stories[0].querySelectorAll(".history-section h2");
+const headings = chapterHeadings(index);
 if (!("IntersectionObserver" in window) || prefersReducedMotion.matches)
 return;
 window.chapterObserver = new IntersectionObserver(
@@ -2613,7 +2741,8 @@ stories.forEach((story, storyIndex) => {
 story.hidden = storyIndex !== index;
 });
 navigation.hidden = false;
-chapterNav.hidden = index !== 0;
+chapterNav.hidden = false;
+chapterNav.dataset.story = String(index);
 otherStoryButton.dataset.storyIndex = String(1 - index);
 otherStoryButton.textContent = `Read ${index === 0 ? "Pal*stine Act*on" : "Britain and the Zionist Project"}`;
 updateTitle(index);
@@ -2622,9 +2751,9 @@ if (options.focus !== false) {
 const heading = stories[index].querySelector("h1");
 if (heading) heading.focus({ preventScroll: true });
 }
+initChapterNav(index);
+initScrollspy(index);
 if (index === 0) {
-initChapterNav();
-initScrollspy();
 initReveals();
 initChartSlides();
 initLazyEmbeds();
